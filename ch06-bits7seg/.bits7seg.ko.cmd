@@ -1,0 +1,1 @@
+savedcmd_/home/ruchit/Downloads/2025CA01037_DDA1/ch06-bits7seg/bits7seg.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/ruchit/Downloads/2025CA01037_DDA1/ch06-bits7seg/bits7seg.ko /home/ruchit/Downloads/2025CA01037_DDA1/ch06-bits7seg/bits7seg.o /home/ruchit/Downloads/2025CA01037_DDA1/ch06-bits7seg/bits7seg.mod.o

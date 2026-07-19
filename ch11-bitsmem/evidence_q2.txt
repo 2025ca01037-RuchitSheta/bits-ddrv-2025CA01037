@@ -1,0 +1,49 @@
+----- Build -----
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem clean
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+  CLEAN   /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/Module.symvers
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0
+  You are using:           gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/bitsmem.o
+  MODPOST /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/Module.symvers
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/bitsmem.mod.o
+  LD [M]  /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/bitsmem.ko
+  BTF [M] /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/bitsmem.ko
+Skipping BTF generation for /home/ruchit/Downloads/2025CA01037_DDA2/ch11-bitsmem/bitsmem.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+-rw-r--r-- 1 root root 360240 Jul 19 14:16 bitsmem.ko
+----- Load module -----
+----- Confirm slab cache is visible -----
+----- alloc 1000 -----
+alloc 1000
+outstanding=1000 hwm=1000 obj_size=64
+bench: no results yet (write "bench" to run it)
+----- free 400 -----
+free 400
+outstanding=600 hwm=1000 obj_size=64
+bench: no results yet (write "bench" to run it)
+----- bench -----
+bench
+outstanding=600 hwm=1000 obj_size=64
+bench_kmalloc_64K_ns=3355 bench_vmalloc_64K_ns=4861
+bench_kmalloc_1M_ns=100275 bench_vmalloc_1M_ns=198454
+----- Malformed command (expect -EINVAL) -----
+[PASS] malformed command refused with EINVAL, as expected
+----- Unload with 600 records still outstanding -----
+[ 2333.883515] audit: type=1400 audit(1784450286.585:207): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=1896 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 2339.392588] audit: type=1400 audit(1784450292.094:208): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=1896 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 2344.489536] audit: type=1400 audit(1784450297.190:209): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=1896 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 2349.530473] audit: type=1400 audit(1784450302.231:210): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=1896 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 2354.539167] audit: type=1400 audit(1784450307.238:211): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=1896 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 2547.250177] bitsmem: bench: kmalloc64K=2666ns vmalloc64K=5823ns kmalloc1M=41889ns vmalloc1M=103778ns
+[ 2667.262961] bitsmem: unloaded
+[ 2811.146876] bitsmem: loaded: major=239 record_size=64 (cache obj size=64)
+[ 2811.355984] bitsmem: bench: kmalloc64K=3355ns vmalloc64K=4861ns kmalloc1M=100275ns vmalloc1M=198454ns
+[ 2811.431230] bitsmem: unloaded
+----- kmemleak scan (requires CONFIG_DEBUG_KMEMLEAK=y in kernel) -----
+kmemleak debugfs not available on this kernel/build - skip (note in README)
+----- Test complete -----

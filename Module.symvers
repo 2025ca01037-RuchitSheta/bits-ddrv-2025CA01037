@@ -1,0 +1,3 @@
+0x5a6cea00	bitscore_add_sample	/home/ruchit/Downloads/2025CA01037_DDA1/ch04-stack/bitscore	EXPORT_SYMBOL_GPL	
+0xf49b0479	bitscore_sample_count	/home/ruchit/Downloads/2025CA01037_DDA1/ch04-stack/bitscore	EXPORT_SYMBOL_GPL	
+0x9a92b6be	bitscore_sample_avg	/home/ruchit/Downloads/2025CA01037_DDA1/ch04-stack/bitscore	EXPORT_SYMBOL_GPL	

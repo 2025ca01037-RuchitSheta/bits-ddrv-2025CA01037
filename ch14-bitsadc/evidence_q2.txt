@@ -1,0 +1,68 @@
+----- Build -----
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc clean
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+  CLEAN   /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/Module.symvers
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0
+  You are using:           gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.o
+  MODPOST /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/Module.symvers
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.mod.o
+  LD [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.ko
+  BTF [M] /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.ko
+Skipping BTF generation for /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+-rw-r--r-- 1 root root 345240 Jul 31 22:06 bitsadc.ko
+----- Ensure the IIO core module is loaded (CONFIG_IIO=m on stock Ubuntu kernels) -----
+industrialio          126976  1 bitsadc
+----- Load module with threshold=3000 -----
+insmod: ERROR: could not insert module ./bitsadc.ko: File exists
+----- IIO device present -----
+iio:device0
+Using iio:device0
+----- Channel 0 raw value changes across reads -----
+2816
+3072
+3264
+----- Channel 1 raw value is fixed -----
+2047
+2047
+----- Scale attribute -----
+0.000805
+----- LED brightness toggles with threshold crossing (10s sample) -----
+sample=3456 brightness=1
+sample=3776 brightness=1
+sample=4095 brightness=1
+sample=3775 brightness=1
+sample=3455 brightness=1
+sample=3135 brightness=1
+sample=2815 brightness=0
+sample=2495 brightness=0
+sample=2175 brightness=0
+sample=1791 brightness=0
+sample=1471 brightness=0
+sample=1151 brightness=0
+sample=831 brightness=0
+sample=511 brightness=0
+sample=191 brightness=0
+sample=128 brightness=0
+sample=448 brightness=0
+sample=768 brightness=0
+sample=1088 brightness=0
+sample=1408 brightness=0
+----- Unload -----
+[ 6395.019781] audit: type=1400 audit(1785515647.809:423): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6400.026762] audit: type=1400 audit(1785515652.818:424): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6405.048189] audit: type=1400 audit(1785515657.839:425): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6410.599361] audit: type=1400 audit(1785515663.394:426): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6537.042573] audit: type=1400 audit(1785515789.710:427): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6542.054718] audit: type=1400 audit(1785515794.720:428): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6554.863155] audit: type=1400 audit(1785515807.521:429): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6559.866901] audit: type=1400 audit(1785515812.523:430): apparmor="DENIED" operation="open" class="file" profile="snap.firefox.firefox" name="/proc/pressure/memory" pid=4075 comm="MemoryPoller" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 6561.656528] bitsadc: probed: threshold=3000
+[ 6577.258037] bitsadc: removed
+[PASS] iio device removed
+----- Test complete -----

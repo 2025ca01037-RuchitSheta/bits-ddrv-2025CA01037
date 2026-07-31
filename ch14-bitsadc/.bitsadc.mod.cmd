@@ -1,0 +1,1 @@
+savedcmd_/home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.mod := printf '%s\n'   bitsadc.o | awk '!x[$$0]++ { print("/home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/"$$0) }' > /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.mod

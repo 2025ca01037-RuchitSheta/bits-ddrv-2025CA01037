@@ -1,0 +1,55 @@
+----- Build -----
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk clean
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+  CLEAN   /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/Module.symvers
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+make -C /lib/modules/6.8.0-94-generic/build M=/home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-94-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0
+  You are using:           gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.o
+  MODPOST /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/Module.symvers
+  CC [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.mod.o
+  LD [M]  /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.ko
+  BTF [M] /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.ko
+Skipping BTF generation for /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-94-generic'
+-rw-r--r-- 1 root root 367176 Jul 31 20:14 bitsblk.ko
+----- Load module with size_mb=16 -----
+----- Confirm disk visible -----
+bitsblk0 251:0    0    16M  0 disk 
+----- Create test file (2 MB) with known content -----
+dd: failed to open '/tmp/big.bin': Permission denied
+08e3fcaf170cb1ca421f0718d7628a04a33267d9621dfbac41b5282b60597ffa  /tmp/big.bin
+----- mkfs.ext4 on /dev/bitsblk0 -----
+mke2fs 1.46.5 (30-Dec-2021)
+Creating filesystem with 4096 4k blocks and 4096 inodes
+
+Allocating group tables: 0/1   done                            
+Writing inode tables: 0/1   done                            
+Creating journal (1024 blocks): done
+Writing superblocks and filesystem accounting information: 0/1   done
+
+----- Mount, copy file -----
+----- Verify checksum matches immediately after copy -----
+08e3fcaf170cb1ca421f0718d7628a04a33267d9621dfbac41b5282b60597ffa  /tmp/big.bin
+08e3fcaf170cb1ca421f0718d7628a04a33267d9621dfbac41b5282b60597ffa  /mnt/bitsblk_test/big.bin
+----- Unmount and remount to prove persistence across mount cycle -----
+----- Verify checksum after remount -----
+08e3fcaf170cb1ca421f0718d7628a04a33267d9621dfbac41b5282b60597ffa  /mnt/bitsblk_test/big.bin
+[PASS] checksums match after remount - data integrity verified
+----- Cleanup -----
+----- Unload module -----
+[  738.829698] EXT4-fs (bitsblk0): unmounting filesystem 3c2373bb-b88b-4de0-be79-f47fac7e7304.
+[  738.894201] EXT4-fs (bitsblk0): mounted filesystem 3c2373bb-b88b-4de0-be79-f47fac7e7304 r/w with ordered data mode. Quota mode: none.
+[  782.027898] EXT4-fs (bitsblk0): unmounting filesystem 3c2373bb-b88b-4de0-be79-f47fac7e7304.
+[  782.089165] bitsblk: unloaded
+[  845.599404] bitsblk: loaded: /dev/bitsblk0, size=16MB, capacity=32768 sectors
+[  846.779661] EXT4-fs (bitsblk0): mounted filesystem 9e154ec5-aec6-45a6-bafe-d0cb0f8a2870 r/w with ordered data mode. Quota mode: none.
+[  847.114838] EXT4-fs (bitsblk0): unmounting filesystem 9e154ec5-aec6-45a6-bafe-d0cb0f8a2870.
+[  847.173172] EXT4-fs (bitsblk0): mounted filesystem 9e154ec5-aec6-45a6-bafe-d0cb0f8a2870 r/w with ordered data mode. Quota mode: none.
+[  847.430966] EXT4-fs (bitsblk0): unmounting filesystem 9e154ec5-aec6-45a6-bafe-d0cb0f8a2870.
+[  847.619627] bitsblk: unloaded
+[PASS] device removed cleanly
+----- Test complete -----

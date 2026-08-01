@@ -1,1 +1,0 @@
-savedcmd_/home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.ko /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.o /home/ruchit/Downloads/2025CA01037_DDA3/ch14-bitsadc/bitsadc.mod.o

@@ -1,1 +1,0 @@
-savedcmd_/home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.ko /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.o /home/ruchit/Downloads/2025CA01037_DDA3/ch13-bitsblk/bitsblk.mod.o
